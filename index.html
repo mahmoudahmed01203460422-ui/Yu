@@ -141,12 +141,17 @@
       overflow: hidden;
     }
 
+    .glass-card.allow-overflow {
+      overflow: visible;
+    }
+
     .glass-card::before {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, transparent 45%);
       pointer-events: none;
+      border-radius: inherit;
     }
 
     /* Liquid Glass Button with Shine & Ripple Effect */
@@ -401,7 +406,7 @@
     .workspace-header {
       position: sticky;
       top: 10px;
-      z-index: 40;
+      z-index: 100;
       max-width: 1220px;
       margin: 10px auto 0;
       padding: 0 14px;
@@ -514,17 +519,29 @@
     }
 
     .notif-popover {
-      position: absolute;
-      top: 48px;
-      inset-inline-end: 0;
-      width: min(340px, 92vw);
-      padding: 14px;
-      z-index: 60;
+      position: fixed;
+      top: 76px;
+      inset-inline-end: 18px;
+      width: min(350px, 92vw);
+      max-height: 70vh;
+      overflow-y: auto;
+      padding: 15px;
+      z-index: 9999;
       border-radius: 20px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    body.light-mode .notif-popover {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(15, 23, 42, 0.16);
     }
 
     .notif-row {
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.10);
       margin-bottom: 8px;
@@ -532,8 +549,12 @@
       border-inline-start: 3px solid #00d9f5;
     }
 
+    body.light-mode .notif-row {
+      background: rgba(15, 23, 42, 0.05);
+    }
+
     .notif-row.unread {
-      background: rgba(0, 217, 245, 0.18);
+      background: rgba(0, 217, 245, 0.20);
     }
 
     .install-strip {
@@ -685,10 +706,10 @@
       flex-wrap: wrap;
     }
 
-    /* Messenger */
+    /* Messenger & Friends */
     .chat-layout {
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 320px 1fr;
       gap: 18px;
       min-height: 500px;
     }
@@ -697,11 +718,47 @@
       .chat-layout { grid-template-columns: 1fr; }
     }
 
+    .msg-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--glass-border);
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+    }
+
+    body.light-mode .msg-subtabs {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .msg-subtab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 7px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .msg-subtab.active {
+      background: var(--grad-vibrant);
+      color: #fff;
+    }
+
     .member-tile {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 12px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.08);
@@ -719,7 +776,7 @@
     .chat-panel {
       display: flex;
       flex-direction: column;
-      height: 480px;
+      height: 490px;
     }
 
     .chat-stream {
@@ -895,7 +952,7 @@
   <!-- POST-LOGIN WORKSPACE -->
   <div id="platform-shell" class="hidden">
     <header class="workspace-header">
-      <div class="glass-card header-glass">
+      <div class="glass-card header-glass allow-overflow">
         <div class="brand-cluster">
           <div class="brand-mark" style="width:36px;height:36px;border-radius:12px;font-size:1rem;">E</div>
           <strong style="font-size:1.15rem;font-weight:900;">Elmansa</strong>
@@ -930,7 +987,7 @@
         </nav>
 
         <div class="header-controls">
-          <button type="button" class="liquid-btn btn-glass btn-xs" onclick="toggleNotifDrawer()" style="position:relative;">
+          <button type="button" id="notif-toggle-btn" class="liquid-btn btn-glass btn-xs" onclick="toggleNotifDrawer(event)" style="position:relative;">
             <i class="fa-solid fa-bell"></i>
             <span id="notif-unread-badge" class="counter-pill hidden">0</span>
           </button>
@@ -938,17 +995,21 @@
             <i class="fa-solid fa-right-from-bracket"></i>
             <span data-i18n="btnLogout">خروج</span>
           </button>
-
-          <div id="notif-drawer" class="glass-card notif-popover hidden">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <strong data-i18n="notifTitle">الإشعارات</strong>
-              <button type="button" class="liquid-btn btn-glass btn-xs" onclick="markAllNotifsRead()" data-i18n="markAllRead">قراءة الكل</button>
-            </div>
-            <div id="notif-items"></div>
-          </div>
         </div>
       </div>
     </header>
+
+    <!-- Fixed Popover outside sticky header overflow -->
+    <div id="notif-drawer" class="notif-popover hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong data-i18n="notifTitle">الإشعارات</strong>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="liquid-btn btn-glass btn-xs" onclick="markAllNotifsRead()" data-i18n="markAllRead">قراءة الكل</button>
+          <button type="button" class="liquid-btn btn-danger btn-xs" onclick="closeNotifDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div id="notif-items"></div>
+    </div>
 
     <div id="pwa-prompt-bar" class="install-strip hidden">
       <div class="glass-card install-inner">
@@ -1018,26 +1079,50 @@
         </div>
       </section>
 
-      <!-- MESSENGER -->
+      <!-- PRIVATE MESSENGER WITH FRIENDS SYSTEM -->
       <section id="view-messages" class="glass-card panel-pad hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-          <h2 style="font-size:1.2rem;" data-i18n="navMessages">الماسنجر</h2>
+          <h2 style="font-size:1.2rem;" data-i18n="navMessages">الماسنجر الخاص</h2>
           <button type="button" class="liquid-btn btn-glass btn-xs" onclick="syncAllFromCloud(true)">
             <i class="fa-solid fa-rotate"></i>
             <span data-i18n="btnRefresh">تحديث</span>
           </button>
         </div>
+
         <div class="chat-layout">
           <div>
-            <div style="font-size:0.85rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;" data-i18n="lblMembers">الأعضاء</div>
-            <div id="messenger-members-list"></div>
+            <div class="msg-subtabs">
+              <button type="button" id="msub-friends" class="msg-subtab active" onclick="switchMsgTab('friends')">
+                <span data-i18n="tabFriends">الأصدقاء</span>
+              </button>
+              <button type="button" id="msub-requests" class="msg-subtab" onclick="switchMsgTab('requests')">
+                <span data-i18n="tabRequests">الطلبات</span>
+                <span id="req-count-badge" class="counter-pill hidden" style="min-width:16px;height:16px;font-size:0.65rem;">0</span>
+              </button>
+              <button type="button" id="msub-search" class="msg-subtab" onclick="switchMsgTab('search')">
+                <span data-i18n="tabSearch">بحث</span>
+              </button>
+            </div>
+
+            <div id="msg-panel-friends">
+              <div id="messenger-friends-list"></div>
+            </div>
+
+            <div id="msg-panel-requests" class="hidden">
+              <div id="messenger-requests-list"></div>
+            </div>
+
+            <div id="msg-panel-search" class="hidden">
+              <input type="text" id="friend-search-input" class="input-control" style="margin-bottom:10px;padding:9px 12px;font-size:0.86rem;" placeholder="ابحث بالاسم أو البريد..." oninput="renderFriendSearch()" />
+              <div id="messenger-search-results"></div>
+            </div>
           </div>
 
           <div class="chat-panel">
-            <div id="messenger-active-header" style="padding:10px 14px;border-radius:14px;background:rgba(255,255,255,0.10);border:1px solid var(--glass-border);font-weight:800;margin-bottom:10px;" data-i18n="lblPickMember">اختر عضواً للمحادثة</div>
+            <div id="messenger-active-header" style="padding:10px 14px;border-radius:14px;background:rgba(255,255,255,0.10);border:1px solid var(--glass-border);font-weight:800;margin-bottom:10px;" data-i18n="lblPickFriend">اختر صديقاً للمحادثة الخاصة</div>
             <div id="messenger-stream" class="chat-stream"></div>
             <div style="display:flex;gap:8px;">
-              <input type="text" id="messenger-input" class="input-control" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter'){sendChatMsg();}" />
+              <input type="text" id="messenger-input" class="input-control" placeholder="اكتب رسالة خاصة..." onkeydown="if(event.key==='Enter'){sendChatMsg();}" />
               <button type="button" class="liquid-btn btn-cyan" onclick="sendChatMsg()">
                 <i class="fa-solid fa-paper-plane"></i>
               </button>
@@ -1159,14 +1244,16 @@
   <script>
     (function () {
       const KEYS = {
-        users: 'elmansa_v7_users',
-        posts: 'elmansa_v7_posts',
-        messages: 'elmansa_v7_messages',
-        notifications: 'elmansa_v7_notifications',
-        session: 'elmansa_v7_session',
-        lang: 'elmansa_v7_lang',
-        theme: 'elmansa_v7_theme',
-        pwaDismissed: 'elmansa_v7_pwa_dismissed'
+        users: 'elmansa_v8_users',
+        posts: 'elmansa_v8_posts',
+        messages: 'elmansa_v8_messages',
+        friendships: 'elmansa_v8_friendships',
+        deleted: 'elmansa_v8_deleted',
+        notifications: 'elmansa_v8_notifications',
+        session: 'elmansa_v8_session',
+        lang: 'elmansa_v8_lang',
+        theme: 'elmansa_v8_theme',
+        pwaDismissed: 'elmansa_v8_pwa_dismissed'
       };
 
       const PROJECT_ID = 'elmanasa-62775';
@@ -1215,10 +1302,16 @@
           btnEditProfile: 'تعديل البروفايل والغلاف',
           btnAttachFile: 'إرفاق صورة / فيديو / PDF',
           btnPublish: 'نشر',
-          adminNote: 'الأدمن يمكنه نشر نصوص، صور، PDF، وفيديو.',
+          adminNote: 'الأدمن يمكنه نشر نصوص، صور، PDF، وفيديو، والحذف يتم من عند الجميع.',
           memberNote: 'الأعضاء يمكنهم النشر النصي فقط.',
-          lblMembers: 'الأعضاء',
-          lblPickMember: 'اختر عضواً للمحادثة',
+          tabFriends: 'الأصدقاء',
+          tabRequests: 'الطلبات',
+          tabSearch: 'بحث',
+          lblPickFriend: 'اختر صديقاً للمحادثة الخاصة',
+          btnAddFriend: 'إضافة صديق',
+          btnPending: 'تم الإرسال',
+          btnAccept: 'قبول',
+          btnReject: 'رفض',
           btnChangeAvatar: 'تغيير صورة البروفايل',
           btnChangeCover: 'تغيير صورة الغلاف',
           lblBio: 'النبذة',
@@ -1274,10 +1367,16 @@
           btnEditProfile: 'Edit Profile & Cover',
           btnAttachFile: 'Attach Image / Video / PDF',
           btnPublish: 'Publish',
-          adminNote: 'Admin can publish text, images, PDFs, and videos.',
+          adminNote: 'Admin can publish text, images, PDFs, videos, and delete globally.',
           memberNote: 'Members can publish text posts only.',
-          lblMembers: 'Members',
-          lblPickMember: 'Select a member to chat',
+          tabFriends: 'Friends',
+          tabRequests: 'Requests',
+          tabSearch: 'Search',
+          lblPickFriend: 'Select a friend for private chat',
+          btnAddFriend: 'Add Friend',
+          btnPending: 'Sent',
+          btnAccept: 'Accept',
+          btnReject: 'Reject',
           btnChangeAvatar: 'Change Profile Photo',
           btnChangeCover: 'Change Cover Photo',
           lblBio: 'Bio',
@@ -1311,16 +1410,19 @@
       let users = [];
       let posts = [];
       let messages = [];
+      let friendships = []; // { id, fromId, toId, status: 'pending'|'accepted', createdAt }
+      let deletedRegistry = []; // { id: 'user_xyz' | 'post_xyz', targetType, targetId, createdAt }
       let notifications = [];
       let activeUser = null;
       let activePeerId = null;
+      let activeMsgTab = 'friends';
       let stagedFile = null;
       let deferredInstall = null;
       let cloudOnline = false;
       let syncInterval = null;
       let isSyncing = false;
 
-      // Global Liquid Glass Ripple on every .liquid-btn click
+      // Liquid Glass Ripple
       document.addEventListener('pointerdown', (e) => {
         const btn = e.target.closest('.liquid-btn');
         if (!btn) return;
@@ -1333,6 +1435,16 @@
         ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
         btn.appendChild(ripple);
         setTimeout(() => ripple.remove(), 680);
+      });
+
+      // Close notification drawer when clicking outside
+      document.addEventListener('click', (e) => {
+        const drawer = document.getElementById('notif-drawer');
+        const btn = document.getElementById('notif-toggle-btn');
+        if (!drawer || drawer.classList.contains('hidden')) return;
+        if (!drawer.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          drawer.classList.add('hidden');
+        }
       });
 
       function hashText(s) {
@@ -1367,7 +1479,6 @@
         if (lbl) lbl.textContent = cloudOnline ? STRINGS[lang].cloudUp : STRINGS[lang].cloudLocal;
       }
 
-      // Two-Way Cloud Firestore REST helpers
       async function fetchCollection(colName) {
         const resp = await fetch(`${FIRESTORE_URL}/${colName}?pageSize=100`);
         if (!resp.ok) throw new Error('Firestore read failed: ' + resp.status);
@@ -1429,6 +1540,22 @@
         return Array.from(map.values());
       }
 
+      function applyGlobalTombstones() {
+        const delUsers = new Set(deletedRegistry.filter(d => d.targetType === 'user').map(d => d.targetId));
+        const delPosts = new Set(deletedRegistry.filter(d => d.targetType === 'post').map(d => d.targetId));
+
+        users = users.filter(u => !delUsers.has(u.id));
+        posts = posts.filter(p => !delPosts.has(p.id) && !delUsers.has(p.authorId));
+        messages = messages.filter(m => !delUsers.has(m.senderId) && !delUsers.has(m.receiverId));
+        friendships = friendships.filter(f => !delUsers.has(f.fromId) && !delUsers.has(f.toId));
+
+        // If current logged-in user was deleted by Admin -> force logout immediately
+        if (activeUser && delUsers.has(activeUser.id)) {
+          doLogout();
+          setAlert('gate-alert', lang === 'ar' ? 'تم حذف هذا الحساب بواسطة الأدمن.' : 'This account was deleted by Admin.', 'err');
+        }
+      }
+
       async function syncAllFromCloud(forceRender = false) {
         if (!navigator.onLine) {
           setCloudBadge(false);
@@ -1437,34 +1564,39 @@
         if (isSyncing) return;
         isSyncing = true;
         try {
-          const [rUsers, rPosts, rMsgs] = await Promise.all([
+          const [rUsers, rPosts, rMsgs, rFriends, rDeleted] = await Promise.all([
             fetchCollection('users'),
             fetchCollection('posts'),
-            fetchCollection('messages')
+            fetchCollection('messages'),
+            fetchCollection('friendships'),
+            fetchCollection('deleted')
           ]);
 
           setCloudBadge(true);
 
-          const prevUsersLen = users.length;
-          const prevPostsLen = posts.length;
-          const prevMsgsLen = messages.length;
+          const prevSignature = `${users.length}|${posts.length}|${messages.length}|${friendships.length}|${deletedRegistry.length}`;
 
+          deletedRegistry = mergeById(deletedRegistry, rDeleted, 'createdAt');
           users = mergeById(users, rUsers, 'lastSeen');
+          posts = mergeById(posts, rPosts, 'createdAt').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          messages = mergeById(messages, rMsgs, 'createdAt').sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          friendships = mergeById(friendships, rFriends, 'createdAt');
+
+          applyGlobalTombstones();
+
           if (!users.some(u => u.email.toLowerCase() === ADMIN_SEED.email)) {
             users.unshift({ ...ADMIN_SEED });
           }
 
-          posts = mergeById(posts, rPosts, 'createdAt').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          messages = mergeById(messages, rMsgs, 'createdAt').sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-
+          saveArr(KEYS.deleted, deletedRegistry);
           saveArr(KEYS.users, users);
           saveArr(KEYS.posts, posts);
           saveArr(KEYS.messages, messages);
+          saveArr(KEYS.friendships, friendships);
 
           if (activeUser) {
             const updatedMe = users.find(u => u.id === activeUser.id);
             if (updatedMe) activeUser = updatedMe;
-            // Heartbeat online status if last seen is old
             const now = Date.now();
             users = users.map(u => {
               const alive = (now - Number(u.lastSeen || 0)) < 45000;
@@ -1472,10 +1604,11 @@
             });
           }
 
-          const changed = forceRender || users.length !== prevUsersLen || posts.length !== prevPostsLen || messages.length !== prevMsgsLen;
-          if (activeUser && changed) {
+          const newSignature = `${users.length}|${posts.length}|${messages.length}|${friendships.length}|${deletedRegistry.length}`;
+          if (activeUser && (forceRender || newSignature !== prevSignature)) {
             renderProfileCard();
             updateMsgCounter();
+            updateFriendReqCounter();
             if (!document.getElementById('view-feed').classList.contains('hidden')) renderFeed();
             if (!document.getElementById('view-messages').classList.contains('hidden')) renderMessenger();
             if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminView();
@@ -1496,18 +1629,23 @@
             pushCloudDoc('users', activeUser.id, { ...activeUser, online: true, lastSeen: Date.now() });
           }
           syncAllFromCloud(false);
-        }, 4500);
+        }, 4000);
       }
 
       function bootData() {
+        deletedRegistry = loadArr(KEYS.deleted, []);
         users = loadArr(KEYS.users, []);
+        posts = loadArr(KEYS.posts, []);
+        messages = loadArr(KEYS.messages, []);
+        friendships = loadArr(KEYS.friendships, []);
+        notifications = loadArr(KEYS.notifications, []);
+
+        applyGlobalTombstones();
+
         if (!users.some(u => u.email.toLowerCase() === ADMIN_SEED.email)) {
           users.unshift({ ...ADMIN_SEED });
           saveArr(KEYS.users, users);
         }
-        posts = loadArr(KEYS.posts, []);
-        messages = loadArr(KEYS.messages, []);
-        notifications = loadArr(KEYS.notifications, []);
 
         const savedId = localStorage.getItem(KEYS.session);
         if (savedId) {
@@ -1559,6 +1697,7 @@
         renderProfileCard();
         renderNotifs();
         updateMsgCounter();
+        updateFriendReqCounter();
         showPWAPromptIfEligible();
         syncAllFromCloud(true);
         startLiveSyncLoop();
@@ -1572,12 +1711,10 @@
           setAlert('gate-alert', lang === 'ar' ? 'أدخل البريد الإلكتروني وكلمة المرور.' : 'Enter email and password.', 'err');
           return;
         }
-        // Always pull latest accounts from Cloud before verifying login
         await syncAllFromCloud(false);
-
         const user = users.find(u => u.email.toLowerCase() === email && u.passwordHash === hashText(pass));
         if (!user) {
-          setAlert('gate-alert', lang === 'ar' ? 'بيانات الدخول غير صحيحة.' : 'Invalid credentials.', 'err');
+          setAlert('gate-alert', lang === 'ar' ? 'بيانات الدخول غير صحيحة أو تم حذف الحساب.' : 'Invalid credentials or account deleted.', 'err');
           return;
         }
         openPlatformFor(user);
@@ -1651,6 +1788,7 @@
       };
 
       window.openTab = function (tabName) {
+        document.getElementById('notif-drawer').classList.add('hidden');
         ['feed', 'messages', 'profile', 'settings', 'admin'].forEach(t => {
           const view = document.getElementById(`view-${t}`);
           const nav = document.getElementById(`tab-${t}`);
@@ -1731,10 +1869,14 @@
 
       window.removePost = async function (postId) {
         if (!activeUser || activeUser.role !== 'admin') return;
+        const tomb = { id: 'del_post_' + postId, targetType: 'post', targetId: postId, createdAt: Date.now() };
+        deletedRegistry.push(tomb);
+        saveArr(KEYS.deleted, deletedRegistry);
         posts = posts.filter(p => p.id !== postId);
         saveArr(KEYS.posts, posts);
-        await deleteCloudDoc('posts', postId);
         renderFeed();
+        await pushCloudDoc('deleted', tomb.id, tomb);
+        await deleteCloudDoc('posts', postId);
       };
 
       window.downloadPostFile = function (postId) {
@@ -1812,20 +1954,98 @@
         }).join('');
       }
 
-      // 1-on-1 Messenger
+      // PRIVATE MESSENGER & FRIENDSHIP SYSTEM
+      function getAcceptedFriendIds() {
+        if (!activeUser) return [];
+        const ids = new Set();
+        for (const f of friendships) {
+          if (f.status !== 'accepted') continue;
+          if (f.fromId === activeUser.id) ids.add(f.toId);
+          if (f.toId === activeUser.id) ids.add(f.fromId);
+        }
+        return Array.from(ids);
+      }
+
+      function getFriendshipBetween(aId, bId) {
+        return friendships.find(f => (f.fromId === aId && f.toId === bId) || (f.fromId === bId && f.toId === aId)) || null;
+      }
+
+      window.switchMsgTab = function (tab) {
+        activeMsgTab = tab;
+        ['friends', 'requests', 'search'].forEach(t => {
+          document.getElementById(`msub-${t}`).classList.toggle('active', t === tab);
+          document.getElementById(`msg-panel-${t}`).classList.toggle('hidden', t !== tab);
+        });
+        renderMessenger();
+      };
+
+      window.sendFriendRequest = async function (targetId) {
+        if (!activeUser || targetId === activeUser.id) return;
+        const existing = getFriendshipBetween(activeUser.id, targetId);
+        if (existing) return;
+        const req = {
+          id: 'fr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          fromId: activeUser.id,
+          toId: targetId,
+          status: 'pending',
+          createdAt: Date.now()
+        };
+        friendships.push(req);
+        saveArr(KEYS.friendships, friendships);
+        await pushCloudDoc('friendships', req.id, req);
+        renderFriendSearch();
+      };
+
+      window.acceptFriendRequest = async function (frId) {
+        const idx = friendships.findIndex(f => f.id === frId);
+        if (idx === -1) return;
+        friendships[idx] = { ...friendships[idx], status: 'accepted', createdAt: Date.now() };
+        saveArr(KEYS.friendships, friendships);
+        await pushCloudDoc('friendships', friendships[idx].id, friendships[idx]);
+        pushNotif(lang === 'ar' ? 'صديق جديد' : 'New Friend', lang === 'ar' ? 'تم قبول طلب الصداقة وفتح المحادثة الخاصة.' : 'Friend request accepted.');
+        updateFriendReqCounter();
+        switchMsgTab('friends');
+      };
+
+      window.rejectFriendRequest = async function (frId) {
+        friendships = friendships.filter(f => f.id !== frId);
+        saveArr(KEYS.friendships, friendships);
+        await deleteCloudDoc('friendships', frId);
+        updateFriendReqCounter();
+        renderFriendRequests();
+      };
+
+      function updateFriendReqCounter() {
+        const b = document.getElementById('req-count-badge');
+        if (!b || !activeUser) return;
+        const c = friendships.filter(f => f.toId === activeUser.id && f.status === 'pending').length;
+        b.textContent = String(c);
+        b.classList.toggle('hidden', c === 0);
+      }
+
       function renderMessenger() {
         if (!activeUser) return;
-        const peers = users.filter(u => u.id !== activeUser.id);
-        const listEl = document.getElementById('messenger-members-list');
-        if (!peers.length) {
-          listEl.innerHTML = `<p style="font-size:0.88rem;color:var(--text-muted);">${lang === 'ar' ? 'لا يوجد أعضاء آخرون بعد. عند دخول صديقك سيظهر هنا تلقائياً.' : 'No other members yet.'}</p>`;
+        updateFriendReqCounter();
+        renderFriendsList();
+        renderFriendRequests();
+        renderFriendSearch();
+        renderChatMessages();
+        updateMsgCounter();
+      }
+
+      function renderFriendsList() {
+        const listEl = document.getElementById('messenger-friends-list');
+        const friendIds = getAcceptedFriendIds();
+        const friends = users.filter(u => friendIds.includes(u.id));
+        if (!friends.length) {
+          listEl.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);">${lang === 'ar' ? 'لا يوجد أصدقاء بعد. استخدم تبويب "بحث" لإرسال طلب صداقة.' : 'No friends yet. Use Search tab to add friends.'}</p>`;
+          activePeerId = null;
           return;
         }
-        if (!activePeerId || !peers.some(x => x.id === activePeerId)) {
-          activePeerId = peers[0].id;
+        if (!activePeerId || !friends.some(x => x.id === activePeerId)) {
+          activePeerId = friends[0].id;
         }
-
-        listEl.innerHTML = peers.map(peer => {
+        listEl.innerHTML = friends.map(peer => {
           const unread = messages.filter(m => m.senderId === peer.id && m.receiverId === activeUser.id && !m.read).length;
           return `
             <div class="member-tile ${peer.id === activePeerId ? 'active' : ''}" onclick="pickPeer('${escAttr(peer.id)}')">
@@ -1842,10 +2062,69 @@
               ${unread > 0 ? `<span class="counter-pill">${unread}</span>` : ''}
             </div>`;
         }).join('');
-
-        renderChatMessages();
-        updateMsgCounter();
       }
+
+      function renderFriendRequests() {
+        const el = document.getElementById('messenger-requests-list');
+        const incoming = friendships.filter(f => f.toId === activeUser.id && f.status === 'pending');
+        if (!incoming.length) {
+          el.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);">${lang === 'ar' ? 'لا توجد طلبات صداقة واردة.' : 'No incoming friend requests.'}</p>`;
+          return;
+        }
+        el.innerHTML = incoming.map(req => {
+          const sender = users.find(u => u.id === req.fromId);
+          if (!sender) return '';
+          return `
+            <div class="member-tile" style="cursor:default;flex-direction:column;align-items:stretch;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                ${avatarMarkup(sender, 'avatar-sm')}
+                <div>
+                  <div style="font-weight:800;font-size:0.9rem;">${escHTML(sender.name)}</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);">${escHTML(sender.email)}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="liquid-btn btn-cyan btn-xs" style="flex:1;" onclick="acceptFriendRequest('${escAttr(req.id)}')">${STRINGS[lang].btnAccept}</button>
+                <button type="button" class="liquid-btn btn-danger btn-xs" style="flex:1;" onclick="rejectFriendRequest('${escAttr(req.id)}')">${STRINGS[lang].btnReject}</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      window.renderFriendSearch = function () {
+        const el = document.getElementById('messenger-search-results');
+        if (!el || !activeUser) return;
+        const q = ((document.getElementById('friend-search-input') && document.getElementById('friend-search-input').value) || '').trim().toLowerCase();
+        const candidates = users.filter(u => u.id !== activeUser.id && (!q || (u.name && u.name.toLowerCase().includes(q)) || (u.email && u.email.toLowerCase().includes(q))));
+        if (!candidates.length) {
+          el.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);">${lang === 'ar' ? 'لا توجد نتائج.' : 'No results.'}</p>`;
+          return;
+        }
+        el.innerHTML = candidates.map(u => {
+          const rel = getFriendshipBetween(activeUser.id, u.id);
+          let actionBtn = `<button type="button" class="liquid-btn btn-primary btn-xs" onclick="sendFriendRequest('${escAttr(u.id)}')">${STRINGS[lang].btnAddFriend}</button>`;
+          if (rel) {
+            if (rel.status === 'accepted') {
+              actionBtn = `<span class="badge-tag">${STRINGS[lang].tabFriends}</span>`;
+            } else if (rel.fromId === activeUser.id) {
+              actionBtn = `<span class="badge-tag">${STRINGS[lang].btnPending}</span>`;
+            } else {
+              actionBtn = `<button type="button" class="liquid-btn btn-cyan btn-xs" onclick="acceptFriendRequest('${escAttr(rel.id)}')">${STRINGS[lang].btnAccept}</button>`;
+            }
+          }
+          return `
+            <div class="member-tile" style="cursor:default;">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                ${avatarMarkup(u, 'avatar-sm')}
+                <div style="overflow:hidden;">
+                  <div style="font-weight:800;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHTML(u.name)}</div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHTML(u.email)}</div>
+                </div>
+              </div>
+              ${actionBtn}
+            </div>`;
+        }).join('');
+      };
 
       window.pickPeer = function (peerId) {
         activePeerId = peerId;
@@ -1869,7 +2148,11 @@
         const hdr = document.getElementById('messenger-active-header');
         const stream = document.getElementById('messenger-stream');
         const peer = users.find(u => u.id === activePeerId);
-        if (!peer || !activeUser) return;
+        if (!peer || !activeUser) {
+          hdr.textContent = STRINGS[lang].lblPickFriend;
+          stream.innerHTML = `<p style="margin:auto;font-size:0.88rem;color:var(--text-muted);">${lang === 'ar' ? 'الماسنجر خاص بالأصدقاء فقط. أضف صديقاً واقبل طلبه لبدء الدردشة.' : 'Private chat is for friends only.'}</p>`;
+          return;
+        }
 
         hdr.innerHTML = `
           <div style="display:flex;align-items:center;gap:8px;">
@@ -1884,7 +2167,7 @@
         );
 
         if (!thread.length) {
-          stream.innerHTML = `<p style="margin:auto;font-size:0.88rem;color:var(--text-muted);">${lang === 'ar' ? 'ابدأ المحادثة الآن.' : 'Start chatting.'}</p>`;
+          stream.innerHTML = `<p style="margin:auto;font-size:0.88rem;color:var(--text-muted);">${lang === 'ar' ? 'ابدأ المحادثة الخاصة الآن.' : 'Start private chat.'}</p>`;
           return;
         }
 
@@ -1920,7 +2203,8 @@
       function updateMsgCounter() {
         const b = document.getElementById('msg-unread-badge');
         if (!b || !activeUser) return;
-        const c = messages.filter(m => m.receiverId === activeUser.id && !m.read).length;
+        const friendIds = getAcceptedFriendIds();
+        const c = messages.filter(m => m.receiverId === activeUser.id && friendIds.includes(m.senderId) && !m.read).length;
         b.textContent = String(c);
         b.classList.toggle('hidden', c === 0);
       }
@@ -1933,9 +2217,15 @@
         renderNotifs();
       }
 
-      window.toggleNotifDrawer = function () {
-        document.getElementById('notif-drawer').classList.toggle('hidden');
+      window.toggleNotifDrawer = function (ev) {
+        if (ev) ev.stopPropagation();
+        const drawer = document.getElementById('notif-drawer');
+        drawer.classList.toggle('hidden');
         renderNotifs();
+      };
+
+      window.closeNotifDrawer = function () {
+        document.getElementById('notif-drawer').classList.add('hidden');
       };
 
       window.markAllNotifsRead = function () {
@@ -2043,7 +2333,7 @@
         setAlert('settings-alert', lang === 'ar' ? 'تم تحديث كلمة المرور.' : 'Password updated.', 'ok');
       };
 
-      // Admin Dashboard
+      // Admin Dashboard with Global Tombstone Delete
       function renderAdminView() {
         if (!activeUser || activeUser.role !== 'admin') return;
         const q = ((document.getElementById('admin-search-input') && document.getElementById('admin-search-input').value) || '').trim().toLowerCase();
@@ -2069,10 +2359,19 @@
 
       window.deleteAccount = async function (userId) {
         if (!activeUser || activeUser.role !== 'admin') return;
-        users = users.filter(u => u.id !== userId);
+        const tomb = { id: 'del_user_' + userId, targetType: 'user', targetId: userId, createdAt: Date.now() };
+        deletedRegistry.push(tomb);
+        saveArr(KEYS.deleted, deletedRegistry);
+
+        applyGlobalTombstones();
         saveArr(KEYS.users, users);
-        await deleteCloudDoc('users', userId);
+        saveArr(KEYS.posts, posts);
+        saveArr(KEYS.messages, messages);
+        saveArr(KEYS.friendships, friendships);
         renderAdminView();
+
+        await pushCloudDoc('deleted', tomb.id, tomb);
+        await deleteCloudDoc('users', userId);
       };
 
       // Language & Theme
