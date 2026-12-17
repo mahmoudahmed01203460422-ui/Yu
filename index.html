@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elmansa | المنصة</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg-base: #0a061e;
+      --glass-bg: rgba(255, 255, 255, 0.10);
+      --glass-bg-strong: rgba(255, 255, 255, 0.16);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --glass-highlight: rgba(255, 255, 255, 0.45);
+      --text-main: #ffffff;
+      --text-muted: rgba(241, 245, 249, 0.78);
+      --input-bg: rgba(15, 23, 42, 0.45);
+      --grad-vibrant: linear-gradient(135deg, #ff3cac 0%, #784ba0 45%, #2b86c5 100%);
+      --grad-btn: linear-gradient(135deg, #00f5a0 0%, #00d9f5 100%);
+      --grad-pink: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+      --grad-violet: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+    }
+
+    body.light-mode {
+      --bg-base: #f0f4ff;
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.80);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --glass-highlight: rgba(255, 255, 255, 1);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --input-bg: rgba(255, 255, 255, 0.72);
+      --shadow-glass: 0 18px 40px rgba(79, 70, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    /* Animated Vibrant Liquid Orbs Background */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.62;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    body.light-mode .orb {
+      opacity: 0.45;
+      filter: blur(95px);
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: #ff2e93;
+      top: -120px;
+      right: -80px;
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      background: #00d4ff;
+      bottom: -140px;
+      left: -100px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: #8b5cf6;
+      top: 38%;
+      left: 35%;
+      animation-delay: -9s;
+    }
+
+    .orb-4 {
+      width: 300px;
+      height: 300px;
+      background: #00f5a0;
+      bottom: 18%;
+      right: 14%;
+      animation-delay: -12s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -45px) scale(1.12); }
+      100% { transform: translate(-30px, 30px) scale(0.95); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Liquid Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    /* Liquid Glass Button with Shine & Ripple Effect */
+    .liquid-btn {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    body.light-mode .liquid-btn.btn-glass {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .liquid-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .liquid-btn:hover::after {
+      left: 140%;
+    }
+
+    .liquid-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+    }
+
+    .liquid-btn:active {
+      transform: scale(0.94);
+    }
+
+    .liquid-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.15) 60%, transparent 100%);
+      transform: scale(0);
+      animation: liquidRippleAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes liquidRippleAnim {
+      to {
+        transform: scale(3.6);
+        opacity: 0;
+      }
+    }
+
+    .btn-primary {
+      background: var(--grad-vibrant);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .btn-cyan {
+      background: var(--grad-btn);
+      color: #06282a;
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-danger {
+      background: var(--grad-pink);
+      color: #ffffff;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 13px 18px;
+    }
+
+    .btn-xs {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 11px;
+    }
+
+    /* Login Gate */
+    .gate-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 30px;
+    }
+
+    .gate-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .gate-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: var(--grad-vibrant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 60, 172, 0.45);
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, #a5f3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.light-mode .brand-title {
+      background: var(--grad-vibrant);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gate-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--glass-border);
+      padding: 5px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    body.light-mode .gate-tabs {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .gate-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .gate-tab.active {
+      background: var(--grad-vibrant);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(120, 75, 160, 0.45);
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input-control, .textarea-control {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-control:focus, .textarea-control:focus {
+      border-color: #00d9f5;
+      box-shadow: 0 0 0 3px rgba(0, 217, 245, 0.25);
+    }
+
+    .textarea-control {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    .alert-banner {
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .alert-err {
+      background: rgba(255, 65, 108, 0.24);
+      border: 1px solid rgba(255, 65, 108, 0.55);
+      color: #ffe4e6;
+    }
+
+    .alert-ok {
+      background: rgba(0, 245, 160, 0.20);
+      border: 1px solid rgba(0, 245, 160, 0.55);
+      color: #d1fae5;
+    }
+
+    body.light-mode .alert-err { color: #9f1239; }
+    body.light-mode .alert-ok { color: #065f46; }
+
+    /* Workspace Header */
+    .workspace-header {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      max-width: 1220px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+    }
+
+    .header-glass {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-radius: 22px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--glass-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    body.light-mode .sync-pill {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-green {
+      background: #00f5a0;
+      box-shadow: 0 0 10px #00f5a0;
+    }
+
+    .dot-gray {
+      background: #94a3b8;
+    }
+
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 13px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: var(--grad-vibrant);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(255, 60, 172, 0.35);
+    }
+
+    .counter-pill {
+      background: #ff2e93;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .notif-popover {
+      position: absolute;
+      top: 48px;
+      inset-inline-end: 0;
+      width: min(340px, 92vw);
+      padding: 14px;
+      z-index: 60;
+      border-radius: 20px;
+    }
+
+    .notif-row {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.10);
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      border-inline-start: 3px solid #00d9f5;
+    }
+
+    .notif-row.unread {
+      background: rgba(0, 217, 245, 0.18);
+    }
+
+    .install-strip {
+      max-width: 1220px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .install-inner {
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-radius: 20px;
+    }
+
+    .workspace-main {
+      max-width: 1220px;
+      margin: 18px auto 48px;
+      padding: 0 14px;
+    }
+
+    .panel-pad {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .feed-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .feed-grid { grid-template-columns: 1fr; }
+    }
+
+    .cover-banner {
+      height: 118px;
+      border-radius: 18px;
+      background: var(--grad-vibrant);
+      background-size: cover;
+      background-position: center;
+      margin-bottom: -38px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .avatar-lg {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      background: var(--grad-violet);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-lg img, .avatar-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--grad-violet);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(0, 217, 245, 0.22);
+      color: #a5f3fc;
+      border: 1px solid rgba(0, 217, 245, 0.35);
+    }
+
+    body.light-mode .badge-tag { color: #0e7490; }
+
+    .badge-tag.admin {
+      background: rgba(255, 60, 172, 0.24);
+      color: #fbcfe8;
+      border-color: rgba(255, 60, 172, 0.45);
+    }
+
+    body.light-mode .badge-tag.admin { color: #9d174d; }
+
+    .post-item {
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .post-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .post-img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-top: 12px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .post-video {
+      width: 100%;
+      max-height: 430px;
+      border-radius: 16px;
+      margin-top: 12px;
+      background: #000;
+    }
+
+    .file-bar {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Messenger */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      min-height: 500px;
+    }
+
+    @media (max-width: 820px) {
+      .chat-layout { grid-template-columns: 1fr; }
+    }
+
+    .member-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid transparent;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .member-tile.active {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #00d9f5;
+    }
+
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      height: 480px;
+    }
+
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    body.light-mode .chat-stream {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .bubble-out {
+      align-self: flex-start;
+      background: var(--grad-vibrant);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(120, 75, 160, 0.35);
+    }
+
+    .bubble-in {
+      align-self: flex-end;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* Admin Dashboard */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 840px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 15px;
+    }
+
+    .stat-val {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #00f5a0;
+    }
+
+    body.light-mode .stat-val { color: #059669; }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    th { color: var(--text-muted); font-weight: 800; }
+  </style>
+</head>
+<body dir="rtl">
+
+  <!-- Animated Liquid Color Orbs -->
+  <div class="liquid-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- FIRST SCREEN: LOGIN / SIGN UP / FORGOT PASSWORD -->
+  <main id="login-gate" class="gate-shell">
+    <div class="glass-card gate-card">
+      <div class="gate-header">
+        <div class="gate-brand">
+          <div class="brand-mark">E</div>
+          <span class="brand-title">Elmansa</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="liquid-btn btn-glass btn-xs" onclick="toggleLanguage()">
+            <i class="fa-solid fa-globe"></i>
+            <span id="gate-lang-label">EN</span>
+          </button>
+          <button type="button" class="liquid-btn btn-glass btn-xs" onclick="toggleTheme()">
+            <i id="gate-theme-icon" class="fa-solid fa-sun"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="gate-tabs">
+        <button type="button" id="gtab-login" class="gate-tab active" onclick="switchGateTab('login')" data-i18n="tabLogin">تسجيل الدخول</button>
+        <button type="button" id="gtab-signup" class="gate-tab" onclick="switchGateTab('signup')" data-i18n="tabSignup">إنشاء حساب</button>
+        <button type="button" id="gtab-forgot" class="gate-tab" onclick="switchGateTab('forgot')" data-i18n="tabForgot">نسيت كلمة المرور</button>
+      </div>
+
+      <div id="gate-alert" class="alert-banner hidden"></div>
+
+      <div id="gpanel-login">
+        <div class="field-group">
+          <label class="field-label" for="gate-login-email" data-i18n="lblEmail">البريد الإلكتروني</label>
+          <input type="email" id="gate-login-email" class="input-control" placeholder="name@example.com" autocomplete="email" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gate-login-pass" data-i18n="lblPassword">كلمة المرور</label>
+          <input type="password" id="gate-login-pass" class="input-control" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button type="button" class="liquid-btn btn-primary btn-block" onclick="doLogin()">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          <span data-i18n="btnLogin">تسجيل الدخول</span>
+        </button>
+      </div>
+
+      <div id="gpanel-signup" class="hidden">
+        <div class="field-group">
+          <label class="field-label" for="gate-signup-name" data-i18n="lblName">الاسم</label>
+          <input type="text" id="gate-signup-name" class="input-control" placeholder="الاسم الكامل" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gate-signup-email" data-i18n="lblEmail">البريد الإلكتروني</label>
+          <input type="email" id="gate-signup-email" class="input-control" placeholder="name@example.com" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gate-signup-pass" data-i18n="lblPassword">كلمة المرور</label>
+          <input type="password" id="gate-signup-pass" class="input-control" placeholder="6 أحرف فأكثر" />
+        </div>
+        <button type="button" class="liquid-btn btn-cyan btn-block" onclick="doSignup()">
+          <i class="fa-solid fa-user-plus"></i>
+          <span data-i18n="btnSignup">إنشاء حساب</span>
+        </button>
+      </div>
+
+      <div id="gpanel-forgot" class="hidden">
+        <div class="field-group">
+          <label class="field-label" for="gate-forgot-email" data-i18n="lblEmail">البريد الإلكتروني</label>
+          <input type="email" id="gate-forgot-email" class="input-control" placeholder="name@example.com" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gate-forgot-pass" data-i18n="lblNewPassword">كلمة المرور الجديدة</label>
+          <input type="password" id="gate-forgot-pass" class="input-control" placeholder="كلمة مرور جديدة" />
+        </div>
+        <button type="button" class="liquid-btn btn-primary btn-block" onclick="doResetPassword()">
+          <i class="fa-solid fa-key"></i>
+          <span data-i18n="btnReset">تحديث كلمة المرور</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- POST-LOGIN WORKSPACE -->
+  <div id="platform-shell" class="hidden">
+    <header class="workspace-header">
+      <div class="glass-card header-glass">
+        <div class="brand-cluster">
+          <div class="brand-mark" style="width:36px;height:36px;border-radius:12px;font-size:1rem;">E</div>
+          <strong style="font-size:1.15rem;font-weight:900;">Elmansa</strong>
+          <div class="sync-pill" onclick="syncAllFromCloud(true)" title="تحديث من السحابة">
+            <span id="cloud-dot" class="dot dot-gray"></span>
+            <span id="cloud-label">وضع محلي</span>
+          </div>
+        </div>
+
+        <nav class="nav-strip">
+          <button type="button" id="tab-feed" class="nav-item active" onclick="openTab('feed')">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="navFeed">المنشورات</span>
+          </button>
+          <button type="button" id="tab-messages" class="nav-item" onclick="openTab('messages')">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span data-i18n="navMessages">الماسنجر</span>
+            <span id="msg-unread-badge" class="counter-pill hidden">0</span>
+          </button>
+          <button type="button" id="tab-profile" class="nav-item" onclick="openTab('profile')">
+            <i class="fa-solid fa-user"></i>
+            <span data-i18n="navProfile">البروفايل</span>
+          </button>
+          <button type="button" id="tab-settings" class="nav-item" onclick="openTab('settings')">
+            <i class="fa-solid fa-sliders"></i>
+            <span data-i18n="navSettings">الإعدادات</span>
+          </button>
+          <button type="button" id="tab-admin" class="nav-item hidden" onclick="openTab('admin')">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span data-i18n="navAdmin">لوحة الأدمن</span>
+          </button>
+        </nav>
+
+        <div class="header-controls">
+          <button type="button" class="liquid-btn btn-glass btn-xs" onclick="toggleNotifDrawer()" style="position:relative;">
+            <i class="fa-solid fa-bell"></i>
+            <span id="notif-unread-badge" class="counter-pill hidden">0</span>
+          </button>
+          <button type="button" class="liquid-btn btn-danger btn-xs" onclick="doLogout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span data-i18n="btnLogout">خروج</span>
+          </button>
+
+          <div id="notif-drawer" class="glass-card notif-popover hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong data-i18n="notifTitle">الإشعارات</strong>
+              <button type="button" class="liquid-btn btn-glass btn-xs" onclick="markAllNotifsRead()" data-i18n="markAllRead">قراءة الكل</button>
+            </div>
+            <div id="notif-items"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="pwa-prompt-bar" class="install-strip hidden">
+      <div class="glass-card install-inner">
+        <div>
+          <div style="font-weight:800;font-size:0.94rem;" data-i18n="pwaTitle">عاوز تضيف الموقع ده على الشاشة الرئيسية؟</div>
+          <div id="pwa-desc-text" style="font-size:0.82rem;color:var(--text-muted);" data-i18n="pwaSubtitle">تقدر تضيف Elmansa على شاشتك الرئيسية للوصول السريع.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="liquid-btn btn-cyan btn-xs" onclick="triggerInstallPWA()">
+            <i class="fa-solid fa-plus"></i>
+            <span data-i18n="pwaYes">إضافة</span>
+          </button>
+          <button type="button" class="liquid-btn btn-glass btn-xs" onclick="hideInstallPWA()" data-i18n="pwaNo">لاحقاً</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-main">
+      <!-- FEED -->
+      <section id="view-feed" class="feed-grid">
+        <aside>
+          <div class="glass-card panel-pad">
+            <div id="profile-cover-preview" class="cover-banner"></div>
+            <div style="display:flex;align-items:flex-end;gap:12px;margin-bottom:12px;">
+              <div id="profile-avatar-preview" class="avatar-lg"></div>
+              <div>
+                <div id="profile-name-display" style="font-weight:800;font-size:1.05rem;"></div>
+                <span id="profile-role-pill" class="badge-tag"></span>
+              </div>
+            </div>
+            <p id="profile-bio-display" style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;"></p>
+            <button type="button" class="liquid-btn btn-glass btn-xs btn-block" onclick="openTab('profile')" data-i18n="btnEditProfile">تعديل البروفايل والغلاف</button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="glass-card panel-pad">
+            <div id="post-alert" class="alert-banner hidden"></div>
+            <div class="field-group">
+              <textarea id="post-body-input" class="textarea-control" placeholder="اكتب منشوراً جديداً..."></textarea>
+            </div>
+
+            <div id="admin-upload-box" class="hidden" style="margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <label class="liquid-btn btn-glass btn-xs">
+                  <i class="fa-solid fa-paperclip"></i>
+                  <span data-i18n="btnAttachFile">إرفاق صورة / فيديو / PDF</span>
+                  <input type="file" id="post-file-input" class="hidden" accept="image/*,video/*,application/pdf" onchange="onSelectPostFile(event)" />
+                </label>
+                <span id="post-selected-filename" style="font-size:0.82rem;color:var(--text-muted);"></span>
+                <button type="button" id="clear-file-btn" class="liquid-btn btn-danger btn-xs hidden" onclick="clearSelectedPostFile()">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span id="post-permission-note" style="font-size:0.82rem;color:var(--text-muted);"></span>
+              <button type="button" class="liquid-btn btn-primary" onclick="publishPost()">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="btnPublish">نشر</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="posts-feed-list"></div>
+        </div>
+      </section>
+
+      <!-- MESSENGER -->
+      <section id="view-messages" class="glass-card panel-pad hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <h2 style="font-size:1.2rem;" data-i18n="navMessages">الماسنجر</h2>
+          <button type="button" class="liquid-btn btn-glass btn-xs" onclick="syncAllFromCloud(true)">
+            <i class="fa-solid fa-rotate"></i>
+            <span data-i18n="btnRefresh">تحديث</span>
+          </button>
+        </div>
+        <div class="chat-layout">
+          <div>
+            <div style="font-size:0.85rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;" data-i18n="lblMembers">الأعضاء</div>
+            <div id="messenger-members-list"></div>
+          </div>
+
+          <div class="chat-panel">
+            <div id="messenger-active-header" style="padding:10px 14px;border-radius:14px;background:rgba(255,255,255,0.10);border:1px solid var(--glass-border);font-weight:800;margin-bottom:10px;" data-i18n="lblPickMember">اختر عضواً للمحادثة</div>
+            <div id="messenger-stream" class="chat-stream"></div>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="messenger-input" class="input-control" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter'){sendChatMsg();}" />
+              <button type="button" class="liquid-btn btn-cyan" onclick="sendChatMsg()">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="view-profile" class="glass-card panel-pad hidden">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;" data-i18n="navProfile">البروفايل</h2>
+        <div id="profile-alert" class="alert-banner hidden"></div>
+        <div id="edit-cover-box" class="cover-banner" style="margin-bottom:18px;"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+          <label class="liquid-btn btn-glass btn-xs">
+            <i class="fa-solid fa-camera"></i>
+            <span data-i18n="btnChangeAvatar">تغيير صورة البروفايل</span>
+            <input type="file" class="hidden" accept="image/*" onchange="onProfilePicChange(event, 'avatar')" />
+          </label>
+          <label class="liquid-btn btn-glass btn-xs">
+            <i class="fa-solid fa-image"></i>
+            <span data-i18n="btnChangeCover">تغيير صورة الغلاف</span>
+            <input type="file" class="hidden" accept="image/*" onchange="onProfilePicChange(event, 'cover')" />
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="edit-name-input" data-i18n="lblName">الاسم</label>
+          <input type="text" id="edit-name-input" class="input-control" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="edit-bio-input" data-i18n="lblBio">النبذة</label>
+          <textarea id="edit-bio-input" class="textarea-control" style="min-height:76px;"></textarea>
+        </div>
+        <button type="button" class="liquid-btn btn-primary" onclick="saveProfileData()">
+          <i class="fa-solid fa-check"></i>
+          <span data-i18n="btnSave">حفظ</span>
+        </button>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="glass-card panel-pad hidden">
+        <h2 style="font-size:1.2rem;margin-bottom:14px;" data-i18n="navSettings">الإعدادات</h2>
+        <div id="settings-alert" class="alert-banner hidden"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;">
+          <button type="button" class="liquid-btn btn-glass" onclick="toggleLanguage()">
+            <i class="fa-solid fa-language"></i>
+            <span data-i18n="btnSwitchLang">تغيير اللغة (عربي / English)</span>
+          </button>
+          <button type="button" class="liquid-btn btn-glass" onclick="toggleTheme()">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+            <span data-i18n="btnSwitchTheme">تغيير المظهر (داكن / فاتح)</span>
+          </button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--glass-border);margin-bottom:18px;" />
+
+        <h3 style="font-size:1.05rem;margin-bottom:12px;" data-i18n="lblChangePass">تغيير كلمة المرور</h3>
+        <div class="field-group">
+          <label class="field-label" for="curr-pass-input" data-i18n="lblCurrPass">كلمة المرور الحالية</label>
+          <input type="password" id="curr-pass-input" class="input-control" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="new-pass-input" data-i18n="lblNewPassword">كلمة المرور الجديدة</label>
+          <input type="password" id="new-pass-input" class="input-control" />
+        </div>
+        <button type="button" class="liquid-btn btn-cyan" onclick="updateAccountPassword()">
+          <i class="fa-solid fa-lock"></i>
+          <span data-i18n="btnUpdatePass">حفظ كلمة المرور</span>
+        </button>
+      </section>
+
+      <!-- ADMIN PANEL -->
+      <section id="view-admin" class="glass-card panel-pad hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <h2 style="font-size:1.2rem;" data-i18n="navAdmin">لوحة الأدمن</h2>
+          <input type="text" id="admin-search-input" class="input-control" style="max-width:250px;" placeholder="بحث عن حساب..." oninput="renderAdminView()" />
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-tile">
+            <div style="font-size:0.82rem;color:var(--text-muted);" data-i18n="statAccounts">الحسابات</div>
+            <div id="stat-accounts" class="stat-val">0</div>
+          </div>
+          <div class="stat-tile">
+            <div style="font-size:0.82rem;color:var(--text-muted);" data-i18n="statOnline">متصل الآن</div>
+            <div id="stat-online" class="stat-val">0</div>
+          </div>
+          <div class="stat-tile">
+            <div style="font-size:0.82rem;color:var(--text-muted);" data-i18n="statPosts">المنشورات</div>
+            <div id="stat-posts" class="stat-val">0</div>
+          </div>
+          <div class="stat-tile">
+            <div style="font-size:0.82rem;color:var(--text-muted);" data-i18n="statMessages">الرسائل</div>
+            <div id="stat-messages" class="stat-val">0</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thAccount">الحساب</th>
+                <th data-i18n="thEmail">البريد</th>
+                <th data-i18n="thStatus">الحالة</th>
+                <th data-i18n="thSeen">آخر دخول</th>
+                <th data-i18n="thAction">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="admin-accounts-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const KEYS = {
+        users: 'elmansa_v7_users',
+        posts: 'elmansa_v7_posts',
+        messages: 'elmansa_v7_messages',
+        notifications: 'elmansa_v7_notifications',
+        session: 'elmansa_v7_session',
+        lang: 'elmansa_v7_lang',
+        theme: 'elmansa_v7_theme',
+        pwaDismissed: 'elmansa_v7_pwa_dismissed'
+      };
+
+      const PROJECT_ID = 'elmanasa-62775';
+      const FIRESTORE_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
+
+      const ADMIN_SEED = {
+        id: 'admin_core_id',
+        name: 'Admin',
+        email: 'admin@elmansa.com',
+        passwordHash: hashText('admin123'),
+        role: 'admin',
+        bio: 'إدارة منصة Elmansa',
+        avatar: '',
+        cover: '',
+        online: false,
+        lastSeen: Date.now()
+      };
+
+      const STRINGS = {
+        ar: {
+          tabLogin: 'تسجيل الدخول',
+          tabSignup: 'إنشاء حساب',
+          tabForgot: 'نسيت كلمة المرور',
+          lblEmail: 'البريد الإلكتروني',
+          lblPassword: 'كلمة المرور',
+          lblName: 'الاسم',
+          lblNewPassword: 'كلمة المرور الجديدة',
+          lblCurrPass: 'كلمة المرور الحالية',
+          btnLogin: 'تسجيل الدخول',
+          btnSignup: 'إنشاء حساب',
+          btnReset: 'تحديث كلمة المرور',
+          navFeed: 'المنشورات',
+          navMessages: 'الماسنجر',
+          navProfile: 'البروفايل',
+          navSettings: 'الإعدادات',
+          navAdmin: 'لوحة الأدمن',
+          btnLogout: 'خروج',
+          btnRefresh: 'تحديث',
+          notifTitle: 'الإشعارات',
+          markAllRead: 'قراءة الكل',
+          noNotifs: 'لا توجد إشعارات.',
+          pwaTitle: 'عاوز تضيف الموقع ده على الشاشة الرئيسية؟',
+          pwaSubtitle: 'تقدر تضيف Elmansa على شاشتك الرئيسية للوصول السريع.',
+          pwaYes: 'إضافة',
+          pwaNo: 'لاحقاً',
+          btnEditProfile: 'تعديل البروفايل والغلاف',
+          btnAttachFile: 'إرفاق صورة / فيديو / PDF',
+          btnPublish: 'نشر',
+          adminNote: 'الأدمن يمكنه نشر نصوص، صور، PDF، وفيديو.',
+          memberNote: 'الأعضاء يمكنهم النشر النصي فقط.',
+          lblMembers: 'الأعضاء',
+          lblPickMember: 'اختر عضواً للمحادثة',
+          btnChangeAvatar: 'تغيير صورة البروفايل',
+          btnChangeCover: 'تغيير صورة الغلاف',
+          lblBio: 'النبذة',
+          btnSave: 'حفظ',
+          btnSwitchLang: 'تغيير اللغة (عربي / English)',
+          btnSwitchTheme: 'تغيير المظهر (داكن / فاتح)',
+          lblChangePass: 'تغيير كلمة المرور',
+          btnUpdatePass: 'حفظ كلمة المرور',
+          statAccounts: 'الحسابات',
+          statOnline: 'متصل الآن',
+          statPosts: 'المنشورات',
+          statMessages: 'الرسائل',
+          thAccount: 'الحساب',
+          thEmail: 'البريد',
+          thStatus: 'الحالة',
+          thSeen: 'آخر دخول',
+          thAction: 'إجراء',
+          online: 'أونلاين',
+          offline: 'أوفلاين',
+          download: 'تنزيل',
+          delete: 'حذف',
+          cloudUp: 'متصل بالسحابة',
+          cloudLocal: 'وضع محلي',
+          roleAdmin: 'أدمن',
+          roleMember: 'عضو'
+        },
+        en: {
+          tabLogin: 'Sign In',
+          tabSignup: 'Sign Up',
+          tabForgot: 'Forgot Password',
+          lblEmail: 'Email',
+          lblPassword: 'Password',
+          lblName: 'Name',
+          lblNewPassword: 'New Password',
+          lblCurrPass: 'Current Password',
+          btnLogin: 'Sign In',
+          btnSignup: 'Create Account',
+          btnReset: 'Update Password',
+          navFeed: 'Feed',
+          navMessages: 'Messenger',
+          navProfile: 'Profile',
+          navSettings: 'Settings',
+          navAdmin: 'Admin Panel',
+          btnLogout: 'Logout',
+          btnRefresh: 'Refresh',
+          notifTitle: 'Notifications',
+          markAllRead: 'Mark all read',
+          noNotifs: 'No notifications.',
+          pwaTitle: 'Would you like to add this site to your home screen?',
+          pwaSubtitle: 'Add Elmansa to your home screen for quick access.',
+          pwaYes: 'Add',
+          pwaNo: 'Later',
+          btnEditProfile: 'Edit Profile & Cover',
+          btnAttachFile: 'Attach Image / Video / PDF',
+          btnPublish: 'Publish',
+          adminNote: 'Admin can publish text, images, PDFs, and videos.',
+          memberNote: 'Members can publish text posts only.',
+          lblMembers: 'Members',
+          lblPickMember: 'Select a member to chat',
+          btnChangeAvatar: 'Change Profile Photo',
+          btnChangeCover: 'Change Cover Photo',
+          lblBio: 'Bio',
+          btnSave: 'Save',
+          btnSwitchLang: 'Switch Language (عربي / English)',
+          btnSwitchTheme: 'Switch Theme (Dark / Light)',
+          lblChangePass: 'Change Password',
+          btnUpdatePass: 'Save Password',
+          statAccounts: 'Accounts',
+          statOnline: 'Online Now',
+          statPosts: 'Posts',
+          statMessages: 'Messages',
+          thAccount: 'Account',
+          thEmail: 'Email',
+          thStatus: 'Status',
+          thSeen: 'Last Seen',
+          thAction: 'Action',
+          online: 'Online',
+          offline: 'Offline',
+          download: 'Download',
+          delete: 'Delete',
+          cloudUp: 'Cloud Connected',
+          cloudLocal: 'Local Mode',
+          roleAdmin: 'Admin',
+          roleMember: 'Member'
+        }
+      };
+
+      let lang = localStorage.getItem(KEYS.lang) || 'ar';
+      let theme = localStorage.getItem(KEYS.theme) || 'dark';
+      let users = [];
+      let posts = [];
+      let messages = [];
+      let notifications = [];
+      let activeUser = null;
+      let activePeerId = null;
+      let stagedFile = null;
+      let deferredInstall = null;
+      let cloudOnline = false;
+      let syncInterval = null;
+      let isSyncing = false;
+
+      // Global Liquid Glass Ripple on every .liquid-btn click
+      document.addEventListener('pointerdown', (e) => {
+        const btn = e.target.closest('.liquid-btn');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'liquid-ripple';
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 680);
+      });
+
+      function hashText(s) {
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      function loadArr(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveArr(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      function setCloudBadge(online) {
+        cloudOnline = Boolean(online);
+        const dot = document.getElementById('cloud-dot');
+        const lbl = document.getElementById('cloud-label');
+        if (dot) dot.className = cloudOnline ? 'dot dot-green' : 'dot dot-gray';
+        if (lbl) lbl.textContent = cloudOnline ? STRINGS[lang].cloudUp : STRINGS[lang].cloudLocal;
+      }
+
+      // Two-Way Cloud Firestore REST helpers
+      async function fetchCollection(colName) {
+        const resp = await fetch(`${FIRESTORE_URL}/${colName}?pageSize=100`);
+        if (!resp.ok) throw new Error('Firestore read failed: ' + resp.status);
+        const json = await resp.json();
+        const docs = Array.isArray(json.documents) ? json.documents : [];
+        const items = [];
+        for (const doc of docs) {
+          const raw = doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
+          if (!raw) continue;
+          try {
+            items.push(JSON.parse(raw));
+          } catch (e) {}
+        }
+        return items;
+      }
+
+      async function pushCloudDoc(colName, docId, dataObj) {
+        if (!dataObj) return false;
+        try {
+          const resp = await fetch(`${FIRESTORE_URL}/${colName}/${encodeURIComponent(docId)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                payload: { stringValue: JSON.stringify(dataObj) },
+                ts: { integerValue: String(Date.now()) }
+              }
+            })
+          });
+          if (resp.ok) setCloudBadge(true);
+          return resp.ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function deleteCloudDoc(colName, docId) {
+        try {
+          await fetch(`${FIRESTORE_URL}/${colName}/${encodeURIComponent(docId)}`, { method: 'DELETE' });
+        } catch (e) {}
+      }
+
+      function mergeById(localList, remoteList, tsField) {
+        const map = new Map();
+        for (const item of localList) {
+          if (item && item.id) map.set(item.id, item);
+        }
+        for (const item of remoteList) {
+          if (!item || !item.id) continue;
+          const prev = map.get(item.id);
+          if (!prev) {
+            map.set(item.id, item);
+          } else {
+            const prevTs = Number(prev[tsField] || 0);
+            const nextTs = Number(item[tsField] || 0);
+            if (nextTs >= prevTs) map.set(item.id, item);
+          }
+        }
+        return Array.from(map.values());
+      }
+
+      async function syncAllFromCloud(forceRender = false) {
+        if (!navigator.onLine) {
+          setCloudBadge(false);
+          return;
+        }
+        if (isSyncing) return;
+        isSyncing = true;
+        try {
+          const [rUsers, rPosts, rMsgs] = await Promise.all([
+            fetchCollection('users'),
+            fetchCollection('posts'),
+            fetchCollection('messages')
+          ]);
+
+          setCloudBadge(true);
+
+          const prevUsersLen = users.length;
+          const prevPostsLen = posts.length;
+          const prevMsgsLen = messages.length;
+
+          users = mergeById(users, rUsers, 'lastSeen');
+          if (!users.some(u => u.email.toLowerCase() === ADMIN_SEED.email)) {
+            users.unshift({ ...ADMIN_SEED });
+          }
+
+          posts = mergeById(posts, rPosts, 'createdAt').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          messages = mergeById(messages, rMsgs, 'createdAt').sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+          saveArr(KEYS.users, users);
+          saveArr(KEYS.posts, posts);
+          saveArr(KEYS.messages, messages);
+
+          if (activeUser) {
+            const updatedMe = users.find(u => u.id === activeUser.id);
+            if (updatedMe) activeUser = updatedMe;
+            // Heartbeat online status if last seen is old
+            const now = Date.now();
+            users = users.map(u => {
+              const alive = (now - Number(u.lastSeen || 0)) < 45000;
+              return { ...u, online: u.id === activeUser.id ? true : alive };
+            });
+          }
+
+          const changed = forceRender || users.length !== prevUsersLen || posts.length !== prevPostsLen || messages.length !== prevMsgsLen;
+          if (activeUser && changed) {
+            renderProfileCard();
+            updateMsgCounter();
+            if (!document.getElementById('view-feed').classList.contains('hidden')) renderFeed();
+            if (!document.getElementById('view-messages').classList.contains('hidden')) renderMessenger();
+            if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminView();
+          }
+        } catch (e) {
+          setCloudBadge(false);
+        } finally {
+          isSyncing = false;
+        }
+      }
+
+      window.syncAllFromCloud = syncAllFromCloud;
+
+      function startLiveSyncLoop() {
+        if (syncInterval) clearInterval(syncInterval);
+        syncInterval = setInterval(() => {
+          if (activeUser) {
+            pushCloudDoc('users', activeUser.id, { ...activeUser, online: true, lastSeen: Date.now() });
+          }
+          syncAllFromCloud(false);
+        }, 4500);
+      }
+
+      function bootData() {
+        users = loadArr(KEYS.users, []);
+        if (!users.some(u => u.email.toLowerCase() === ADMIN_SEED.email)) {
+          users.unshift({ ...ADMIN_SEED });
+          saveArr(KEYS.users, users);
+        }
+        posts = loadArr(KEYS.posts, []);
+        messages = loadArr(KEYS.messages, []);
+        notifications = loadArr(KEYS.notifications, []);
+
+        const savedId = localStorage.getItem(KEYS.session);
+        if (savedId) {
+          const found = users.find(u => u.id === savedId);
+          if (found) {
+            activeUser = found;
+            markPresence(activeUser.id, true);
+          }
+        }
+      }
+
+      function markPresence(userId, isOnline) {
+        users = users.map(u => u.id === userId ? { ...u, online: Boolean(isOnline), lastSeen: Date.now() } : u);
+        saveArr(KEYS.users, users);
+        const me = users.find(u => u.id === userId);
+        if (activeUser && activeUser.id === userId) activeUser = me || activeUser;
+        if (me) pushCloudDoc('users', userId, me);
+      }
+
+      function setAlert(id, msg, kind) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg;
+        el.className = `alert-banner ${kind === 'err' ? 'alert-err' : 'alert-ok'}`;
+        el.classList.remove('hidden');
+      }
+
+      function clearAlert(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      window.switchGateTab = function (tab) {
+        clearAlert('gate-alert');
+        ['login', 'signup', 'forgot'].forEach(t => {
+          document.getElementById(`gtab-${t}`).classList.toggle('active', t === tab);
+          document.getElementById(`gpanel-${t}`).classList.toggle('hidden', t !== tab);
+        });
+      };
+
+      function openPlatformFor(user) {
+        activeUser = user;
+        localStorage.setItem(KEYS.session, user.id);
+        markPresence(user.id, true);
+        document.getElementById('login-gate').classList.add('hidden');
+        document.getElementById('platform-shell').classList.remove('hidden');
+        document.getElementById('tab-admin').classList.toggle('hidden', user.role !== 'admin');
+        openTab('feed');
+        renderProfileCard();
+        renderNotifs();
+        updateMsgCounter();
+        showPWAPromptIfEligible();
+        syncAllFromCloud(true);
+        startLiveSyncLoop();
+      }
+
+      window.doLogin = async function () {
+        clearAlert('gate-alert');
+        const email = (document.getElementById('gate-login-email').value || '').trim().toLowerCase();
+        const pass = document.getElementById('gate-login-pass').value || '';
+        if (!email || !pass) {
+          setAlert('gate-alert', lang === 'ar' ? 'أدخل البريد الإلكتروني وكلمة المرور.' : 'Enter email and password.', 'err');
+          return;
+        }
+        // Always pull latest accounts from Cloud before verifying login
+        await syncAllFromCloud(false);
+
+        const user = users.find(u => u.email.toLowerCase() === email && u.passwordHash === hashText(pass));
+        if (!user) {
+          setAlert('gate-alert', lang === 'ar' ? 'بيانات الدخول غير صحيحة.' : 'Invalid credentials.', 'err');
+          return;
+        }
+        openPlatformFor(user);
+      };
+
+      window.doSignup = async function () {
+        clearAlert('gate-alert');
+        const name = (document.getElementById('gate-signup-name').value || '').trim();
+        const email = (document.getElementById('gate-signup-email').value || '').trim().toLowerCase();
+        const pass = document.getElementById('gate-signup-pass').value || '';
+        if (!name || !email || pass.length < 6) {
+          setAlert('gate-alert', lang === 'ar' ? 'أدخل الاسم والبريد وكلمة مرور (6 أحرف فأكثر).' : 'Enter name, email, and 6+ char password.', 'err');
+          return;
+        }
+        await syncAllFromCloud(false);
+        if (users.some(u => u.email.toLowerCase() === email)) {
+          setAlert('gate-alert', lang === 'ar' ? 'هذا البريد مسجل بالفعل.' : 'Email already exists.', 'err');
+          return;
+        }
+        const created = {
+          id: 'usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name,
+          email,
+          passwordHash: hashText(pass),
+          role: 'member',
+          bio: '',
+          avatar: '',
+          cover: '',
+          online: true,
+          lastSeen: Date.now()
+        };
+        users.push(created);
+        saveArr(KEYS.users, users);
+        await pushCloudDoc('users', created.id, created);
+        pushNotif(lang === 'ar' ? 'حساب جديد' : 'New Account', `${created.name} (${created.email})`);
+        openPlatformFor(created);
+      };
+
+      window.doResetPassword = async function () {
+        clearAlert('gate-alert');
+        const email = (document.getElementById('gate-forgot-email').value || '').trim().toLowerCase();
+        const newPass = document.getElementById('gate-forgot-pass').value || '';
+        if (!email || newPass.length < 6) {
+          setAlert('gate-alert', lang === 'ar' ? 'أدخل بريداً صحيحاً وكلمة مرور جديدة (6 أحرف فأكثر).' : 'Enter a valid email and 6+ char password.', 'err');
+          return;
+        }
+        await syncAllFromCloud(false);
+        const idx = users.findIndex(u => u.email.toLowerCase() === email);
+        if (idx === -1) {
+          setAlert('gate-alert', lang === 'ar' ? 'الحساب غير موجود.' : 'Account not found.', 'err');
+          return;
+        }
+        users[idx].passwordHash = hashText(newPass);
+        users[idx].lastSeen = Date.now();
+        saveArr(KEYS.users, users);
+        await pushCloudDoc('users', users[idx].id, users[idx]);
+        document.getElementById('gate-login-email').value = email;
+        switchGateTab('login');
+        setAlert('gate-alert', lang === 'ar' ? 'تم تحديث كلمة المرور، سجل الدخول الآن.' : 'Password updated. Sign in now.', 'ok');
+      };
+
+      window.doLogout = function () {
+        if (syncInterval) clearInterval(syncInterval);
+        if (activeUser) markPresence(activeUser.id, false);
+        activeUser = null;
+        activePeerId = null;
+        localStorage.removeItem(KEYS.session);
+        document.getElementById('notif-drawer').classList.add('hidden');
+        document.getElementById('platform-shell').classList.add('hidden');
+        document.getElementById('login-gate').classList.remove('hidden');
+      };
+
+      window.openTab = function (tabName) {
+        ['feed', 'messages', 'profile', 'settings', 'admin'].forEach(t => {
+          const view = document.getElementById(`view-${t}`);
+          const nav = document.getElementById(`tab-${t}`);
+          if (t === 'admin' && (!activeUser || activeUser.role !== 'admin')) {
+            if (view) view.classList.add('hidden');
+            return;
+          }
+          if (view) view.classList.toggle('hidden', t !== tabName);
+          if (nav) nav.classList.toggle('active', t === tabName);
+        });
+        if (tabName === 'feed') renderFeed();
+        if (tabName === 'messages') { syncAllFromCloud(true); renderMessenger(); }
+        if (tabName === 'profile') renderProfileForm();
+        if (tabName === 'admin') { syncAllFromCloud(true); renderAdminView(); }
+      };
+
+      // Feed & Media
+      window.onSelectPostFile = function (ev) {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        if (f.size > 900 * 1024) {
+          setAlert('post-alert', lang === 'ar' ? 'للمزامنة السحابية السريعة، الحد الأقصى للملف 900 كيلوبايت.' : 'For fast cloud sync, max file size is 900 KB.', 'err');
+          ev.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          stagedFile = { data: reader.result, name: f.name, type: f.type };
+          document.getElementById('post-selected-filename').textContent = f.name;
+          document.getElementById('clear-file-btn').classList.remove('hidden');
+        };
+        reader.readAsDataURL(f);
+      };
+
+      window.clearSelectedPostFile = function () {
+        stagedFile = null;
+        const inp = document.getElementById('post-file-input');
+        if (inp) inp.value = '';
+        document.getElementById('post-selected-filename').textContent = '';
+        document.getElementById('clear-file-btn').classList.add('hidden');
+      };
+
+      window.publishPost = async function () {
+        if (!activeUser) return;
+        clearAlert('post-alert');
+        const text = (document.getElementById('post-body-input').value || '').trim();
+        const isAdmin = activeUser.role === 'admin';
+
+        if (!isAdmin && stagedFile) {
+          setAlert('post-alert', lang === 'ar' ? 'إرفاق الصور والملفات متاح للأدمن فقط.' : 'Media attachments are admin-only.', 'err');
+          return;
+        }
+        if (!text && !stagedFile) {
+          setAlert('post-alert', lang === 'ar' ? 'اكتب شيئاً أو أرفق ملفاً.' : 'Write something or attach a file.', 'err');
+          return;
+        }
+
+        const item = {
+          id: 'pst_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          authorId: activeUser.id,
+          authorName: activeUser.name,
+          authorRole: activeUser.role,
+          text,
+          fileData: isAdmin && stagedFile ? stagedFile.data : '',
+          fileName: isAdmin && stagedFile ? stagedFile.name : '',
+          fileType: isAdmin && stagedFile ? stagedFile.type : '',
+          createdAt: Date.now()
+        };
+
+        posts.unshift(item);
+        saveArr(KEYS.posts, posts);
+        await pushCloudDoc('posts', item.id, item);
+        document.getElementById('post-body-input').value = '';
+        clearSelectedPostFile();
+        pushNotif(lang === 'ar' ? 'منشور جديد' : 'New Post', `${activeUser.name}: ${text.slice(0, 45) || item.fileName}`);
+        renderFeed();
+      };
+
+      window.removePost = async function (postId) {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        posts = posts.filter(p => p.id !== postId);
+        saveArr(KEYS.posts, posts);
+        await deleteCloudDoc('posts', postId);
+        renderFeed();
+      };
+
+      window.downloadPostFile = function (postId) {
+        const p = posts.find(x => x.id === postId);
+        if (!p || !p.fileData) return;
+        const a = document.createElement('a');
+        a.href = p.fileData;
+        a.download = p.fileName || 'download';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+
+      function avatarMarkup(u, cls) {
+        const ch = (u && u.name ? u.name.trim()[0] : 'U').toUpperCase();
+        if (u && u.avatar) return `<div class="${cls}"><img src="${escAttr(u.avatar)}" alt="" /></div>`;
+        return `<div class="${cls}">${escHTML(ch)}</div>`;
+      }
+
+      function renderFeed() {
+        const list = document.getElementById('posts-feed-list');
+        if (!list || !activeUser) return;
+        const isAdmin = activeUser.role === 'admin';
+        document.getElementById('admin-upload-box').classList.toggle('hidden', !isAdmin);
+        document.getElementById('post-permission-note').textContent = isAdmin ? STRINGS[lang].adminNote : STRINGS[lang].memberNote;
+
+        if (!posts.length) {
+          list.innerHTML = `<div class="glass-card panel-pad"><p style="color:var(--text-muted);">${lang === 'ar' ? 'لا توجد منشورات بعد.' : 'No posts yet.'}</p></div>`;
+          return;
+        }
+
+        list.innerHTML = posts.map(p => {
+          const author = users.find(u => u.id === p.authorId) || { name: p.authorName, avatar: '' };
+          const roleText = p.authorRole === 'admin' ? STRINGS[lang].roleAdmin : STRINGS[lang].roleMember;
+          const timeText = new Date(p.createdAt).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+
+          let mediaHtml = '';
+          if (p.fileData) {
+            const dlBtn = `
+              <button type="button" class="liquid-btn btn-glass btn-xs" onclick="downloadPostFile('${escAttr(p.id)}')">
+                <i class="fa-solid fa-download"></i>
+                <span>${STRINGS[lang].download}</span>
+              </button>`;
+            if (p.fileType.startsWith('image/')) {
+              mediaHtml = `<img src="${escAttr(p.fileData)}" class="post-img" alt="" /><div class="file-bar"><span>${escHTML(p.fileName)}</span>${dlBtn}</div>`;
+            } else if (p.fileType.startsWith('video/')) {
+              mediaHtml = `<video src="${escAttr(p.fileData)}" class="post-video" controls></video><div class="file-bar"><span>${escHTML(p.fileName)}</span>${dlBtn}</div>`;
+            } else {
+              mediaHtml = `<div class="file-bar"><span><i class="fa-solid fa-file-pdf"></i> ${escHTML(p.fileName || 'file.pdf')}</span>${dlBtn}</div>`;
+            }
+          }
+
+          const delBtn = isAdmin
+            ? `<button type="button" class="liquid-btn btn-danger btn-xs" onclick="removePost('${escAttr(p.id)}')"><i class="fa-solid fa-trash"></i></button>`
+            : '';
+
+          return `
+            <article class="glass-card post-item">
+              <div class="post-top">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  ${avatarMarkup(author, 'avatar-sm')}
+                  <div>
+                    <div style="font-weight:800;font-size:0.95rem;">${escHTML(author.name || p.authorName)}</div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:0.76rem;color:var(--text-muted);">
+                      <span class="badge-tag ${p.authorRole === 'admin' ? 'admin' : ''}">${roleText}</span>
+                      <span>${timeText}</span>
+                    </div>
+                  </div>
+                </div>
+                ${delBtn}
+              </div>
+              ${p.text ? `<div style="white-space:pre-line;font-size:0.95rem;">${escHTML(p.text)}</div>` : ''}
+              ${mediaHtml}
+            </article>`;
+        }).join('');
+      }
+
+      // 1-on-1 Messenger
+      function renderMessenger() {
+        if (!activeUser) return;
+        const peers = users.filter(u => u.id !== activeUser.id);
+        const listEl = document.getElementById('messenger-members-list');
+        if (!peers.length) {
+          listEl.innerHTML = `<p style="font-size:0.88rem;color:var(--text-muted);">${lang === 'ar' ? 'لا يوجد أعضاء آخرون بعد. عند دخول صديقك سيظهر هنا تلقائياً.' : 'No other members yet.'}</p>`;
+          return;
+        }
+        if (!activePeerId || !peers.some(x => x.id === activePeerId)) {
+          activePeerId = peers[0].id;
+        }
+
+        listEl.innerHTML = peers.map(peer => {
+          const unread = messages.filter(m => m.senderId === peer.id && m.receiverId === activeUser.id && !m.read).length;
+          return `
+            <div class="member-tile ${peer.id === activePeerId ? 'active' : ''}" onclick="pickPeer('${escAttr(peer.id)}')">
+              <div style="display:flex;align-items:center;gap:10px;">
+                ${avatarMarkup(peer, 'avatar-sm')}
+                <div>
+                  <div style="font-weight:800;font-size:0.9rem;">${escHTML(peer.name)}</div>
+                  <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-muted);">
+                    <span class="dot ${peer.online ? 'dot-green' : 'dot-gray'}"></span>
+                    <span>${peer.online ? STRINGS[lang].online : STRINGS[lang].offline}</span>
+                  </div>
+                </div>
+              </div>
+              ${unread > 0 ? `<span class="counter-pill">${unread}</span>` : ''}
+            </div>`;
+        }).join('');
+
+        renderChatMessages();
+        updateMsgCounter();
+      }
+
+      window.pickPeer = function (peerId) {
+        activePeerId = peerId;
+        if (activeUser) {
+          let dirty = false;
+          messages = messages.map(m => {
+            if (m.senderId === peerId && m.receiverId === activeUser.id && !m.read) {
+              dirty = true;
+              const updated = { ...m, read: true };
+              pushCloudDoc('messages', updated.id, updated);
+              return updated;
+            }
+            return m;
+          });
+          if (dirty) saveArr(KEYS.messages, messages);
+        }
+        renderMessenger();
+      };
+
+      function renderChatMessages() {
+        const hdr = document.getElementById('messenger-active-header');
+        const stream = document.getElementById('messenger-stream');
+        const peer = users.find(u => u.id === activePeerId);
+        if (!peer || !activeUser) return;
+
+        hdr.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="dot ${peer.online ? 'dot-green' : 'dot-gray'}"></span>
+            <span>${escHTML(peer.name)}</span>
+            <span style="font-size:0.76rem;color:var(--text-muted);">(${peer.online ? STRINGS[lang].online : STRINGS[lang].offline})</span>
+          </div>`;
+
+        const thread = messages.filter(
+          m => (m.senderId === activeUser.id && m.receiverId === peer.id) ||
+               (m.senderId === peer.id && m.receiverId === activeUser.id)
+        );
+
+        if (!thread.length) {
+          stream.innerHTML = `<p style="margin:auto;font-size:0.88rem;color:var(--text-muted);">${lang === 'ar' ? 'ابدأ المحادثة الآن.' : 'Start chatting.'}</p>`;
+          return;
+        }
+
+        stream.innerHTML = thread.map(m => {
+          const out = m.senderId === activeUser.id;
+          const t = new Date(m.createdAt).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+          return `<div class="bubble ${out ? 'bubble-out' : 'bubble-in'}"><div>${escHTML(m.text)}</div><div style="font-size:0.7rem;opacity:0.78;margin-top:3px;">${t}</div></div>`;
+        }).join('');
+        stream.scrollTop = stream.scrollHeight;
+      }
+
+      window.sendChatMsg = async function () {
+        if (!activeUser || !activePeerId) return;
+        const inp = document.getElementById('messenger-input');
+        const text = (inp.value || '').trim();
+        if (!text) return;
+        const m = {
+          id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          senderId: activeUser.id,
+          receiverId: activePeerId,
+          text,
+          read: false,
+          createdAt: Date.now()
+        };
+        messages.push(m);
+        saveArr(KEYS.messages, messages);
+        inp.value = '';
+        renderChatMessages();
+        updateMsgCounter();
+        await pushCloudDoc('messages', m.id, m);
+      };
+
+      function updateMsgCounter() {
+        const b = document.getElementById('msg-unread-badge');
+        if (!b || !activeUser) return;
+        const c = messages.filter(m => m.receiverId === activeUser.id && !m.read).length;
+        b.textContent = String(c);
+        b.classList.toggle('hidden', c === 0);
+      }
+
+      // Notifications
+      function pushNotif(title, body) {
+        notifications.unshift({ id: 'ntf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), title, body, read: false });
+        if (notifications.length > 25) notifications.pop();
+        saveArr(KEYS.notifications, notifications);
+        renderNotifs();
+      }
+
+      window.toggleNotifDrawer = function () {
+        document.getElementById('notif-drawer').classList.toggle('hidden');
+        renderNotifs();
+      };
+
+      window.markAllNotifsRead = function () {
+        notifications = notifications.map(n => ({ ...n, read: true }));
+        saveArr(KEYS.notifications, notifications);
+        renderNotifs();
+      };
+
+      function renderNotifs() {
+        const badge = document.getElementById('notif-unread-badge');
+        const list = document.getElementById('notif-items');
+        const unread = notifications.filter(n => !n.read).length;
+        if (badge) {
+          badge.textContent = String(unread);
+          badge.classList.toggle('hidden', unread === 0);
+        }
+        if (!list) return;
+        if (!notifications.length) {
+          list.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);text-align:center;padding:8px;">${STRINGS[lang].noNotifs}</p>`;
+          return;
+        }
+        list.innerHTML = notifications.map(n => `<div class="notif-row ${n.read ? '' : 'unread'}"><div style="font-weight:700;">${escHTML(n.title)}</div><div style="color:var(--text-muted);">${escHTML(n.body)}</div></div>`).join('');
+      }
+
+      // Profile & Cover
+      function renderProfileCard() {
+        if (!activeUser) return;
+        document.getElementById('profile-name-display').textContent = activeUser.name;
+        document.getElementById('profile-bio-display').textContent = activeUser.bio || '';
+        document.getElementById('profile-avatar-preview').innerHTML = activeUser.avatar
+          ? `<img src="${escAttr(activeUser.avatar)}" alt="" />`
+          : escHTML((activeUser.name || 'U')[0].toUpperCase());
+        document.getElementById('profile-cover-preview').style.backgroundImage = activeUser.cover ? `url(${activeUser.cover})` : '';
+        const pill = document.getElementById('profile-role-pill');
+        pill.textContent = activeUser.role === 'admin' ? STRINGS[lang].roleAdmin : STRINGS[lang].roleMember;
+        pill.className = `badge-tag ${activeUser.role === 'admin' ? 'admin' : ''}`;
+      }
+
+      function renderProfileForm() {
+        if (!activeUser) return;
+        clearAlert('profile-alert');
+        document.getElementById('edit-name-input').value = activeUser.name || '';
+        document.getElementById('edit-bio-input').value = activeUser.bio || '';
+        document.getElementById('edit-cover-box').style.backgroundImage = activeUser.cover ? `url(${activeUser.cover})` : '';
+      }
+
+      window.onProfilePicChange = function (ev, field) {
+        if (!activeUser) return;
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        if (f.size > 500 * 1024) {
+          setAlert('profile-alert', lang === 'ar' ? 'الحد الأقصى للصورة 500 كيلوبايت.' : 'Max image size is 500 KB.', 'err');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = async function () {
+          users = users.map(u => u.id === activeUser.id ? { ...u, [field]: reader.result, lastSeen: Date.now() } : u);
+          saveArr(KEYS.users, users);
+          activeUser = users.find(u => u.id === activeUser.id);
+          await pushCloudDoc('users', activeUser.id, activeUser);
+          renderProfileCard();
+          renderProfileForm();
+          renderFeed();
+        };
+        reader.readAsDataURL(f);
+      };
+
+      window.saveProfileData = async function () {
+        if (!activeUser) return;
+        const name = (document.getElementById('edit-name-input').value || '').trim();
+        const bio = (document.getElementById('edit-bio-input').value || '').trim();
+        if (!name) {
+          setAlert('profile-alert', lang === 'ar' ? 'الاسم مطلوب.' : 'Name is required.', 'err');
+          return;
+        }
+        users = users.map(u => u.id === activeUser.id ? { ...u, name, bio, lastSeen: Date.now() } : u);
+        saveArr(KEYS.users, users);
+        activeUser = users.find(u => u.id === activeUser.id);
+        await pushCloudDoc('users', activeUser.id, activeUser);
+        renderProfileCard();
+        renderFeed();
+        setAlert('profile-alert', lang === 'ar' ? 'تم حفظ التعديلات.' : 'Saved.', 'ok');
+      };
+
+      // Settings & Password
+      window.updateAccountPassword = async function () {
+        if (!activeUser) return;
+        clearAlert('settings-alert');
+        const curr = document.getElementById('curr-pass-input').value || '';
+        const next = document.getElementById('new-pass-input').value || '';
+        if (hashText(curr) !== activeUser.passwordHash) {
+          setAlert('settings-alert', lang === 'ar' ? 'كلمة المرور الحالية غير صحيحة.' : 'Current password is wrong.', 'err');
+          return;
+        }
+        if (next.length < 6) {
+          setAlert('settings-alert', lang === 'ar' ? 'كلمة المرور الجديدة 6 أحرف فأكثر.' : 'New password must be 6+ chars.', 'err');
+          return;
+        }
+        users = users.map(u => u.id === activeUser.id ? { ...u, passwordHash: hashText(next), lastSeen: Date.now() } : u);
+        saveArr(KEYS.users, users);
+        activeUser = users.find(u => u.id === activeUser.id);
+        await pushCloudDoc('users', activeUser.id, activeUser);
+        document.getElementById('curr-pass-input').value = '';
+        document.getElementById('new-pass-input').value = '';
+        setAlert('settings-alert', lang === 'ar' ? 'تم تحديث كلمة المرور.' : 'Password updated.', 'ok');
+      };
+
+      // Admin Dashboard
+      function renderAdminView() {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        const q = ((document.getElementById('admin-search-input') && document.getElementById('admin-search-input').value) || '').trim().toLowerCase();
+        document.getElementById('stat-accounts').textContent = String(users.length);
+        document.getElementById('stat-online').textContent = String(users.filter(u => u.online).length);
+        document.getElementById('stat-posts').textContent = String(posts.length);
+        document.getElementById('stat-messages').textContent = String(messages.length);
+
+        const rows = users.filter(u => !q || (u.name && u.name.toLowerCase().includes(q)) || (u.email && u.email.toLowerCase().includes(q)));
+        document.getElementById('admin-accounts-tbody').innerHTML = rows.map(u => {
+          const seen = u.lastSeen ? new Date(u.lastSeen).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-US', { hour: '2-digit', minute: '2-digit' }) : '-';
+          const removable = u.id !== activeUser.id && u.role !== 'admin';
+          return `
+            <tr>
+              <td><div style="display:flex;align-items:center;gap:8px;">${avatarMarkup(u, 'avatar-sm')}<strong>${escHTML(u.name)}</strong></div></td>
+              <td>${escHTML(u.email)}</td>
+              <td><span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot ${u.online ? 'dot-green' : 'dot-gray'}"></span>${u.online ? STRINGS[lang].online : STRINGS[lang].offline}</span></td>
+              <td>${seen}</td>
+              <td>${removable ? `<button type="button" class="liquid-btn btn-danger btn-xs" onclick="deleteAccount('${escAttr(u.id)}')"><i class="fa-solid fa-trash"></i> ${STRINGS[lang].delete}</button>` : `<span class="badge-tag admin">${STRINGS[lang].roleAdmin}</span>`}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      window.deleteAccount = async function (userId) {
+        if (!activeUser || activeUser.role !== 'admin') return;
+        users = users.filter(u => u.id !== userId);
+        saveArr(KEYS.users, users);
+        await deleteCloudDoc('users', userId);
+        renderAdminView();
+      };
+
+      // Language & Theme
+      window.toggleLanguage = function () {
+        lang = lang === 'ar' ? 'en' : 'ar';
+        localStorage.setItem(KEYS.lang, lang);
+        applyAppearance();
+        if (activeUser) {
+          renderProfileCard();
+          renderFeed();
+          renderNotifs();
+          if (!document.getElementById('view-messages').classList.contains('hidden')) renderMessenger();
+          if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminView();
+        }
+      };
+
+      window.toggleTheme = function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(KEYS.theme, theme);
+        applyAppearance();
+      };
+
+      function applyAppearance() {
+        document.body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', lang);
+        document.body.classList.toggle('light-mode', theme === 'light');
+
+        const lLbl = document.getElementById('gate-lang-label');
+        if (lLbl) lLbl.textContent = lang === 'ar' ? 'EN' : 'AR';
+        const tIco = document.getElementById('gate-theme-icon');
+        if (tIco) tIco.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (STRINGS[lang] && STRINGS[lang][k]) el.textContent = STRINGS[lang][k];
+        });
+        setCloudBadge(cloudOnline);
+      }
+
+      // PWA Add to Home Screen
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstall = e;
+        if (activeUser) showPWAPromptIfEligible();
+      });
+
+      function showPWAPromptIfEligible() {
+        const bar = document.getElementById('pwa-prompt-bar');
+        if (!bar || localStorage.getItem(KEYS.pwaDismissed) === '1') return;
+        bar.classList.remove('hidden');
+      }
+
+      window.triggerInstallPWA = function () {
+        if (deferredInstall) {
+          deferredInstall.prompt();
+          deferredInstall.userChoice.finally(() => {
+            deferredInstall = null;
+            localStorage.setItem(KEYS.pwaDismissed, '1');
+            document.getElementById('pwa-prompt-bar').classList.add('hidden');
+          });
+        } else {
+          const txt = document.getElementById('pwa-desc-text');
+          if (txt) {
+            txt.textContent = lang === 'ar'
+              ? 'افتح قائمة المتصفح واختر "إضافة إلى الشاشة الرئيسية".'
+              : 'Open browser options and choose "Add to Home Screen".';
+          }
+        }
+      };
+
+      window.hideInstallPWA = function () {
+        localStorage.setItem(KEYS.pwaDismissed, '1');
+        document.getElementById('pwa-prompt-bar').classList.add('hidden');
+      };
+
+      function escHTML(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function escAttr(s) {
+        return String(s || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      window.addEventListener('online', () => syncAllFromCloud(true));
+      window.addEventListener('offline', () => setCloudBadge(false));
+      window.addEventListener('beforeunload', () => {
+        if (activeUser) markPresence(activeUser.id, false);
+      });
+
+      bootData();
+      applyAppearance();
+      syncAllFromCloud(true);
+      if (activeUser) {
+        openPlatformFor(activeUser);
+      }
+    })();
+  </script>
+</body>
+</html>
